@@ -1,3 +1,5 @@
+>  If  sv2lxrmp14   is the server name
+
 ## Running registry
 `sudo docker run -p 5000:5000 registry`  
 
