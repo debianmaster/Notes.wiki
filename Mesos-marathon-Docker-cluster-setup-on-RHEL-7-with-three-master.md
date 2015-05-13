@@ -61,7 +61,7 @@ Ip address of these servers are as follows respectively
 * `sudo service mesos-slave restart`
  
 ## Automatic service Discovery of micro services / rest api's  
-Suppose you have a gateway server `sv2lxrmpqa01` from where you need to orchestrate your services/micro services
+Suppose you have a gateway server `mygatewayserver` from where you need to orchestrate your services/micro services
 #### Install HAproxy    
 * `rpm -Uvh haproxy-1.5.4-2.el7.x86_64.rpm`  # please find this rpm attached in this repo
 *  `useradd --system haproxy`  
@@ -71,9 +71,9 @@ Suppose you have a gateway server `sv2lxrmpqa01` from where you need to orchestr
 script that automatically loads haproxy.cfg when ever a new micro service is created   
 * `wget https://raw.githubusercontent.com/mesosphere/marathon/master/bin/haproxy-marathon-bridge haproxy-marathon-bridge.sh`
 * To `/etc/haproxy-marathon-bridge/marathons`  add following  
-myserver1:8080  
-myserver3:8080  
-myserver7:8080  
+`myserver1:8080`  
+`myserver3:8080`    
+`myserver7:8080`    
 * `./haproxy-marathon-bridge.sh install_cronjob`  
 
 ## starting a new container
@@ -106,5 +106,10 @@ make a post request
 }
 ```
 
+
+## Testing the setup
+Now if you make a http get request to mygatewayserver:8000 port you should see `hello world`   
+`curl http://mygatewayserver:8000`  
+> Hello  world
 
 
