@@ -59,3 +59,52 @@ Ip address of these servers are as follows respectively
 ##### on each master
 *  `echo 'docker,mesos' > /etc/mesos-slave/containerizers`   
 * `sudo service mesos-slave restart`
+ 
+## Automatic service Discovery of micro services / rest api's  
+Suppose you have a gateway server `sv2lxrmpqa01` from where you need to orchestrate your services/micro services
+#### Install HAproxy    
+* `rpm -Uvh haproxy-1.5.4-2.el7.x86_64.rpm`  # please find this rpm attached in this repo
+*  `useradd --system haproxy`  
+* `systemctl start haproxy.service`  
+
+#### setup  mesos bridge   
+script that automatically loads haproxy.cfg when ever a new micro service is created   
+* `wget https://raw.githubusercontent.com/mesosphere/marathon/master/bin/haproxy-marathon-bridge haproxy-marathon-bridge.sh`
+* To `/etc/haproxy-marathon-bridge/marathons`  add following  
+myserver1:8080  
+myserver3:8080  
+myserver7:8080  
+* `./haproxy-marathon-bridge.sh install_cronjob`  
+
+## starting a new container
+to any master  say  `http://myserver7:8080/v2/apps`
+make a post request
+```json
+{
+    "id": "hello",
+    "container": {
+        "type": "DOCKER",
+        "docker": {
+            "image": "cjonagam/helloworld",
+            "network": "BRIDGE",
+            "portMappings": [
+                { "containerPort": 8080, "hostPort": 0, "servicePort": 8000, "protocol": "tcp" }
+             ]
+        }
+    },
+    "env":
+       { "MSG": "chakri" },
+    "healthChecks": [
+    {
+      "protocol": "HTTP",
+      "portIndex": 0,
+      "path": "/",
+      "gracePeriodSeconds": 5,
+      "intervalSeconds": 20,
+      "maxConsecutiveFailures": 3
+    }]
+}
+```
+
+
+
