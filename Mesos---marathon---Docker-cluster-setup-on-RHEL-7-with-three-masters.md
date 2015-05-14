@@ -51,6 +51,7 @@ Ip address of these servers are as follows respectively
 * `sudo rpm -Uvh http://repos.mesosphere.io/el/7/noarch/RPMS/mesosphere-el-repo-7-1.noarch.rpm`  
 * `sudo yum -y install mesos`  
 *  `echo 'docker,mesos' > /etc/mesos-slave/containerizers`   
+* `echo '5mins' > /etc/mesos-slave/executor_registration_timeout`  
 * `echo 'zk://10.193.154.120:2181,10.193.154.122:2181,10.193.154.140:2181/mesos' > /etc/mesos/zk`  
 * `sudo service mesos-slave restart`
 
@@ -111,5 +112,4 @@ make a post request
 Now if you make a http get request to mygatewayserver:8000 port you should see `hello world`   
 `curl http://mygatewayserver:8000`  
 > Hello  world
-
 
