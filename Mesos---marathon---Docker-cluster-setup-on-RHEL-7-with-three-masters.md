@@ -32,8 +32,8 @@ Ip address of these servers are as follows respectively
 
 * /etc/zookeeper/conf/zoo.cfg   add this entry to the end of config file   
 `server.1=10.193.154.120:2888:3888`  
-`server.2=10.193.154.122:2888:3888`  
-`server.3=10.193.154.140:2888:3888`  
+`server.3=10.193.154.122:2888:3888`  
+`server.7=10.193.154.140:2888:3888`  
 
 * `sudo systemctl start zookeeper`
 * `echo 'zk://10.193.154.120:2181,10.193.154.122:2181,10.193.154.140:2181/mesos' > /etc/mesos/zk`
