@@ -71,11 +71,13 @@ Suppose you have a gateway server `mygatewayserver` from where you need to orche
 #### setup  mesos bridge   
 script that automatically loads haproxy.cfg when ever a new micro service is created   
 * `wget https://raw.githubusercontent.com/mesosphere/marathon/master/bin/haproxy-marathon-bridge haproxy-marathon-bridge.sh`
+* `chmod +x haproxy-marathon-bridge`  
+* `./haproxy-marathon-bridge install_cronjob`
 * To `/etc/haproxy-marathon-bridge/marathons`  add following  
 `myserver1:8080`  
 `myserver3:8080`    
 `myserver7:8080`    
-* `./haproxy-marathon-bridge.sh install_cronjob`  
+  
 
 ## starting a new container
 to any master  say  `http://myserver7:8080/v2/apps`
@@ -112,4 +114,3 @@ make a post request
 Now if you make a http get request to mygatewayserver:8000 port you should see `hello world`   
 `curl http://mygatewayserver:8000`  
 > Hello  world
-
