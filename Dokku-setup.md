@@ -1,0 +1,1 @@
+`cat ~/.ssh/id_rsa.pub | ssh root@i63.in "sudo sshcommand acl-add dokku mac"`  
