@@ -70,7 +70,7 @@ Suppose you have a gateway server `mygatewayserver` from where you need to orche
 
 #### setup  mesos bridge   
 script that automatically loads haproxy.cfg when ever a new micro service is created   
-* `wget https://raw.githubusercontent.com/mesosphere/marathon/master/bin/haproxy-marathon-bridge haproxy-marathon-bridge.sh`
+* `wget https://raw.githubusercontent.com/mesosphere/marathon/master/bin/haproxy-marathon-bridge`
 * `chmod +x haproxy-marathon-bridge`  
 * `./haproxy-marathon-bridge install_cronjob`
 * To `/etc/haproxy-marathon-bridge/marathons`  add following  
