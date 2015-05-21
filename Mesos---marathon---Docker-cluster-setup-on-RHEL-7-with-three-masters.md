@@ -118,5 +118,5 @@ Now if you make a http get request to mygatewayserver:8000 port you should see `
 
 ### Trouble Shooting
 Some times slaves do not pick  up jobs
-> you may need to restart docker deamon 
+> you may need to restart docker deamon    
 > rm -f /tmp/mesos/meta/slaves
