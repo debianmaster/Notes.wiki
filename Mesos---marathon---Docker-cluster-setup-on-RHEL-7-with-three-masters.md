@@ -114,3 +114,9 @@ make a post request
 Now if you make a http get request to mygatewayserver:8000 port you should see `hello world`   
 `curl http://mygatewayserver:8000`  
 > Hello  world
+
+
+### Trouble Shooting
+Some times slaves do not pick  up jobs
+> you may need to restart docker deamon 
+> rm -f /tmp/mesos/meta/slaves
