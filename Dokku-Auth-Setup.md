@@ -5,4 +5,4 @@
 * cat id_rsa.pub | sshcommand acl-add dokku devmachine
 
 
-Your dokku server will not take push from your devmachine
+Your dokku server will now take push from your development machine.
