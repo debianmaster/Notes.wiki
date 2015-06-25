@@ -5,13 +5,13 @@
 #### create templates folder
 `mkdir templates`  
 
-#### create welcome.html inside templates folder   
-```
+#### create `welcome.html` inside templates folder   
+```html
 welcome {{name}} 
 your username is {{uname}}
 
 ```
-#### Generate template using following code  --   gen.js
+#### Generate template using following code  --   `gen.js`
 
 ```javascript
 var path = require('path')
@@ -32,4 +32,6 @@ emailTemplates(options, function(err, render) {
 });
 ```
 
+
+#### node gen.js 
 
