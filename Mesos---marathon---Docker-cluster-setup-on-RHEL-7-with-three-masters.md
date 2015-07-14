@@ -46,6 +46,7 @@ Ip address of these servers are as follows respectively
 ## setting up slaves
 
 ##### on each server  
+> systemctl disable mesos-master
 >  myserver4,myserver2
       
 * `sudo rpm -Uvh http://repos.mesosphere.io/el/7/noarch/RPMS/mesosphere-el-repo-7-1.noarch.rpm`  
@@ -58,6 +59,7 @@ Ip address of these servers are as follows respectively
 
 ## Using master also as slaves
 ##### on each master
+* `systemctl enable mesos-master`  
 *  `echo 'docker,mesos' > /etc/mesos-slave/containerizers`   
 * `sudo service mesos-slave restart`
  
