@@ -7,7 +7,8 @@
 ###### Add the repository
 `echo "deb http://repos.mesosphere.com/${DISTRO} ${CODENAME} main" | tee /etc/apt/sources.list.d/mesosphere.list` 
 
-apt-get -y update
+`apt-get -y update`
+`apt-get install zookeeper`
 
 ##  Setting up masters  
 on each node of master  `myserver1,myserver3,myserver7`
