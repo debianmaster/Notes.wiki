@@ -6,7 +6,8 @@ reggie-server -d ~/.reggie
 ```
 
 ## To publish a priv package
-> cd to the folder which has package.json
+> cd to the folder which has package.json  
+  
 ```sh
 npm --registry=http://reggie-url/ publish
 ```
