@@ -5,7 +5,12 @@ npm install -g reggie
 reggie-server -d ~/.reggie
 ```
 
-# To use private package that is published
+## To publish a priv package
+> cd to the folder which has package.json
+```sh
+npm --registry=http://reggie-url/ publish
+```
+## To use private package that is published
 ```sh
 npm --registry=http://reggie-url/ install my-private-pkg
 ```
