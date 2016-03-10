@@ -12,3 +12,6 @@
 [https://github.com/debianmaster/reacteu-api.git](https://github.com/debianmaster/reacteu-api.git)  
 [http://reapp.io](reapp)
 [https://github.com/kriasoft/react-starter-kit]
+
+### Nice article on setting up LAMP stack on MAC  
+http://webtechman.com/blog/2014/11/09/how-to-setup-the-lamp-stack-on-mac-os-x/
