@@ -15,3 +15,39 @@
 `vi /openshift.local.config/master/master-config.yaml  `
 
 ` vi ./openshift.local.config/master/admin.kubeconfig`
+
+
+```sh
+assetConfig:
+  logoutURL: ""
+  masterPublicURL: https://104.155.213.131:8443
+  publicURL: https://104.155.213.131:8443/console/
+
+
+corsAllowedOrigins:
+  - 127.0.0.1
+  - localhost
+  - 10.240.0.4
+  - 104.155.213.131
+
+
+masterPublicURL: https://104.155.213.131:8443
+
+
+
+oauthConfig:
+  assetPublicURL: https://104.155.213.131:8443/console/
+  grantConfig:
+    method: auto
+  identityProviders:
+  - challenge: true
+    login: true
+    mappingMethod: claim
+    name: allow_all
+    provider:
+      apiVersion: v1
+      kind: AllowAllPasswordIdentityProvider
+  masterCA: ca.crt
+  masterPublicURL: https://104.155.213.131:8443
+
+```
