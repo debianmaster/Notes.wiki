@@ -1,4 +1,5 @@
 > This is a single node installation for openshift origin
+> Assuming prod.i63.io is your server  , ssh to prod.i63.io
 
 ```sh
 cd /usr/src/
