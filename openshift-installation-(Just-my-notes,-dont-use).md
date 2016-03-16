@@ -18,6 +18,8 @@
 
 
 ```sh
+vi /etc/origin/master/master-config.yaml  
+
 assetConfig:
   logoutURL: ""
   masterPublicURL: https://104.155.213.131:8443
