@@ -30,6 +30,7 @@ systemctl restart docker
 
 ```sh
  chmod +x osadm
-./osadm registry --config=openshift.local.config/master/admin.kubeconfig     --credentials=openshift.local.config/master/openshift-registry.kubeconfig
+./osadm registry --config=openshift.local.config/master/admin.kubeconfig \
+--credentials=openshift.local.config/master/openshift-registry.kubeconfig
 ```
  
