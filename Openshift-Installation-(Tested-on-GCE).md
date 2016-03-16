@@ -1,3 +1,5 @@
+> This is a single node installation for openshift origin
+
 ```sh
 cd /usr/src/
 yum install git
