@@ -24,3 +24,12 @@ yum install docker-engine
 systemctl restart docker
 ./openshift start --public-master=https://prod.i63.io:8443
 ```
+
+> To go another terminal
+
+
+```sh
+ chmod +x osadm
+./osadm registry --config=openshift.local.config/master/admin.kubeconfig     --credentials=openshift.local.config/master/openshift-registry.kubeconfig
+```
+ 
