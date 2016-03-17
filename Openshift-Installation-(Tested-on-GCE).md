@@ -25,15 +25,24 @@ EOF
 ```sh
 yum install docker-engine
 systemctl restart docker
-./openshift start --public-master=https://prod.i63.io:8443
 ```
 
-> To go another terminal
-
-
+> Method 1
 ```sh
- chmod +x osadm
+./openshift start --public-master=https://prod.i63.io:8443
+chmod +x osadm
 ./osadm registry --config=openshift.local.config/master/admin.kubeconfig \
 --credentials=openshift.local.config/master/openshift-registry.kubeconfig
+```
+> Method 2
+```sh
+./openshift start   --public-master='https://prod.i63.io:8443'  --master='https://prod.i63.io:8443' --cors-allowed-origins=['prod.i63.io'] --write-config=/openshift.local.config
+
+vi /openshift.local.config/master/master-config.yaml
+
+routingConfig:
+  subdomain: prod.i63.io
+
+./openshift start --master-config=/openshift.local.config/master/master-config.yaml  --node-config=/openshift.local.config/node-prod-i63-io/node-config.yaml
 ```
  
