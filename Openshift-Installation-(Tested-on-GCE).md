@@ -58,4 +58,7 @@ oadm router default --replicas=1 \
     --credentials='/openshift.local.config/master/openshift-router.kubeconfig' \
     --service-account=router --config=/openshift.local.config/master/admin.kubeconfig
 ```
- 
+```sh
+echo     '{"kind":"ServiceAccount","apiVersion":"v1","metadata":{"name":"router"}}'     | ./oc create --config=/openshift.local.config/master/admin.kubeconfig
+ -f -
+```
