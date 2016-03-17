@@ -81,3 +81,7 @@ echo     '{"kind":"ServiceAccount","apiVersion":"v1","metadata":{"name":"router"
 ./openshift start --master-config=/openshift.local.config/master/master-config.yaml \
 --node-config=/openshift.local.config/node-prod-i63-io/node-config.yaml
 ```
+
+### Enable registry
+`./oadm registry --config=/openshift.local.config/master/admin.kubeconfig \
+    --credentials=/openshift.local.config/master/openshift-registry.kubeconfig `
