@@ -27,7 +27,7 @@ yum install docker-engine
 systemctl restart docker
 ```
 
-> Method 1
+> Method 1  
 ```sh
 ./openshift start --public-master=https://prod.i63.io:8443
 chmod +x osadm
