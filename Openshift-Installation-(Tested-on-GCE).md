@@ -54,6 +54,14 @@ routingConfig:
   subdomain: prod.i63.io
 ```
 
+`./oc edit scc privileged --config=/openshift.local.config/master/admin.kubeconfig`  
+```yml
+users:
+- system:serviceaccount:openshift-infra:build-controller
+- system:serviceaccount:default:router
+```
+> Add "system:serviceaccount:default:router" as shown above
+
 ### create router service account and create router
 ```sh
 echo     '{"kind":"ServiceAccount","apiVersion":"v1","metadata":{"name":"router"}}' \
