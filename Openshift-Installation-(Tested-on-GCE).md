@@ -38,7 +38,9 @@ systemctl restart docker
 
 ### Generate master and node configurations
 ```sh
-./openshift start   --public-master='https://prod.i63.io:8443'  --master='https://prod.i63.io:8443' --cors-allowed-origins=['prod.i63.io'] --write-config=/openshift.local.config
+./openshift start   --public-master='https://prod.i63.io:8443' \
+--master='https://prod.i63.io:8443' --cors-allowed-origins=['prod.i63.io'] \
+--write-config=/openshift.local.config
 ```
 
 ### Set subdomain so requests can be accepted on *.prod.i63.io
@@ -54,7 +56,8 @@ routingConfig:
 
 ### create router service account and create router
 ```sh
-echo     '{"kind":"ServiceAccount","apiVersion":"v1","metadata":{"name":"router"}}'     | ./oc create --config=/openshift.local.config/master/admin.kubeconfig -f -
+echo     '{"kind":"ServiceAccount","apiVersion":"v1","metadata":{"name":"router"}}' \
+| ./oc create --config=/openshift.local.config/master/admin.kubeconfig -f -
 ```
 
 ```sh
@@ -67,5 +70,6 @@ oadm router default --replicas=1 \
 
 ###  Start master and node services on prod.i63.io
 ```sh
-./openshift start --master-config=/openshift.local.config/master/master-config.yaml  --node-config=/openshift.local.config/node-prod-i63-io/node-config.yaml
+./openshift start --master-config=/openshift.local.config/master/master-config.yaml \
+--node-config=/openshift.local.config/node-prod-i63-io/node-config.yaml
 ```
