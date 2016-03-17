@@ -52,4 +52,10 @@ routingConfig:
 ```sh
 ./openshift start --master-config=/openshift.local.config/master/master-config.yaml  --node-config=/openshift.local.config/node-prod-i63-io/node-config.yaml
 ```
+
+```sh
+oadm router default --replicas=1 \
+    --credentials='/openshift.local.config/master/openshift-router.kubeconfig' \
+    --service-account=router --config=/openshift.local.config/master/admin.kubeconfig
+```
  
