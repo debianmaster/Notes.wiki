@@ -37,12 +37,16 @@ chmod +x osadm
 > Method 2
 ```sh
 ./openshift start   --public-master='https://prod.i63.io:8443'  --master='https://prod.i63.io:8443' --cors-allowed-origins=['prod.i63.io'] --write-config=/openshift.local.config
-
+```
+```sh
 vi /openshift.local.config/master/master-config.yaml
+```
 
+```yml
 routingConfig:
   subdomain: prod.i63.io
-
+```
+```sh
 ./openshift start --master-config=/openshift.local.config/master/master-config.yaml  --node-config=/openshift.local.config/node-prod-i63-io/node-config.yaml
 ```
  
