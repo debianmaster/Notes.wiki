@@ -91,3 +91,9 @@ QSTEMPLATES="/usr/src/origin/_output/local/bin/linux/amd64/openshiftansible/role
 
 ./oc create -f $DBTEMPLATES -n openshift --config=/openshift.local.config/master/admin.kubeconfig
 ```
+
+
+
+
+### Other Notes
+`./oc delete svc/docker-registry  --config=/openshift.local.config/master/admin.kubeconfig`
