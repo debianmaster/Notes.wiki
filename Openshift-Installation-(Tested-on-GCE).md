@@ -1,6 +1,9 @@
 > This is a single node installation for openshift origin
 > Assuming prod.i63.io is your server  , ssh to prod.i63.io
 
+
+### Install Dependencies and compile origin code
+
 ```sh
 cd /usr/src/
 yum install git
@@ -10,6 +13,8 @@ cd origin/
 make clean build
 cd _output/local/bin/linux/amd64
 ```
+
+### Install Docker
 
 ```sh
 $ tee /etc/yum.repos.d/docker.repo <<-'EOF'
@@ -27,30 +32,29 @@ yum install docker-engine
 systemctl restart docker
 ```
 
-> Method 1  
-```sh
-./openshift start --public-master=https://prod.i63.io:8443
-chmod +x osadm
-./osadm registry --config=openshift.local.config/master/admin.kubeconfig \
---credentials=openshift.local.config/master/openshift-registry.kubeconfig
-```  
+### Prepare executables
+`chmod +x oadm`
 
 
-> Method 2
+### Generate master and node configurations
 ```sh
 ./openshift start   --public-master='https://prod.i63.io:8443'  --master='https://prod.i63.io:8443' --cors-allowed-origins=['prod.i63.io'] --write-config=/openshift.local.config
 ```
+
+### Set subdomain so requests can be accepted on *.prod.i63.io
+
 ```sh
 vi /openshift.local.config/master/master-config.yaml
 ```
+
 ```yml
 routingConfig:
   subdomain: prod.i63.io
 ```
 
-
+### create router service account and create router
 ```sh
-./openshift start --master-config=/openshift.local.config/master/master-config.yaml  --node-config=/openshift.local.config/node-prod-i63-io/node-config.yaml
+echo     '{"kind":"ServiceAccount","apiVersion":"v1","metadata":{"name":"router"}}'     | ./oc create --config=/openshift.local.config/master/admin.kubeconfig -f -
 ```
 
 ```sh
@@ -58,7 +62,10 @@ oadm router default --replicas=1 \
     --credentials='/openshift.local.config/master/openshift-router.kubeconfig' \
     --service-account=router --config=/openshift.local.config/master/admin.kubeconfig
 ```
+> In command above   "default"  is the project name, if you want router on a different project then replace router   , this is a hack as of now, there might be more clean method
+
+
+###  Start master and node services on prod.i63.io
 ```sh
-echo     '{"kind":"ServiceAccount","apiVersion":"v1","metadata":{"name":"router"}}'     | ./oc create --config=/openshift.local.config/master/admin.kubeconfig
- -f -
+./openshift start --master-config=/openshift.local.config/master/master-config.yaml  --node-config=/openshift.local.config/node-prod-i63-io/node-config.yaml
 ```
