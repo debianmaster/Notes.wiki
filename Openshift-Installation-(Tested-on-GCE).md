@@ -43,11 +43,12 @@ chmod +x osadm
 ```sh
 vi /openshift.local.config/master/master-config.yaml
 ```
-
 ```yml
 routingConfig:
   subdomain: prod.i63.io
 ```
+
+
 ```sh
 ./openshift start --master-config=/openshift.local.config/master/master-config.yaml  --node-config=/openshift.local.config/node-prod-i63-io/node-config.yaml
 ```
