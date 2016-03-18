@@ -91,6 +91,8 @@ IMAGESTREAMDIR="/usr/src/origin/openshiftansible/roles/openshift_examples/files/
 DBTEMPLATES="/usr/src/origin/openshiftansible/roles/openshift_examples/files/examples/v1.1/db-templates"; \
 QSTEMPLATES="/usr/src/origin/openshiftansible/roles/openshift_examples/files/examples/v1.1/quickstart-templates"
 
+cd /usr/src/origin/_output/local/bin/linux/amd64
+
 ./oc create -f $IMAGESTREAMDIR/image-streams-rhel7.json -n openshift --config=/openshift.local.config/master/admin.kubeconfig
 
 ./oc create -f $DBTEMPLATES -n openshift --config=/openshift.local.config/master/admin.kubeconfig
