@@ -16,7 +16,7 @@ docker run -d \
 ```
 
 ### method 2 from binaries/already built code
-> My current directory looks like this
+My current directory looks like this
 ```sh
 jjonagam-osx:shop-admin cjonagam$ pwd
 /Users/jjonagam/Documents/shop-admin
