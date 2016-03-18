@@ -101,10 +101,13 @@ cd /usr/src/origin/_output/local/bin/linux/amd64
 
 ### Add insecure registry 
 `systemctl status docker`   
-> Above command shows docker config file edit docker config file and add insecure registry as follows
+> Above command shows docker config file edit docker config file and add insecure registry as follows  
 ```sh
 vi /usr/lib/systemd/system/docker.service
-ExecStart=/usr/bin/docker daemon --insecure-registry=0.0.0.0/0 -H fd:// 
+```
+> ExecStart=/usr/bin/docker daemon --insecure-registry=0.0.0.0/0 -H fd:// 
+
+```sh
 systemctl daemon-reload
 systemctl restart docker
 ```
