@@ -87,9 +87,9 @@ echo     '{"kind":"ServiceAccount","apiVersion":"v1","metadata":{"name":"router"
 ```sh
 cd /usr/src
 git clone https://github.com/openshift/openshift-ansible
-IMAGESTREAMDIR="/usr/src/origin/openshiftansible/roles/openshift_examples/files/examples/v1.1/image-streams"; \
-DBTEMPLATES="/usr/src/origin/openshiftansible/roles/openshift_examples/files/examples/v1.1/db-templates"; \
-QSTEMPLATES="/usr/src/origin/openshiftansible/roles/openshift_examples/files/examples/v1.1/quickstart-templates"
+export IMAGESTREAMDIR="/usr/src/origin/openshiftansible/roles/openshift_examples/files/examples/v1.1/image-streams"; \
+export DBTEMPLATES="/usr/src/origin/openshiftansible/roles/openshift_examples/files/examples/v1.1/db-templates"; \
+export QSTEMPLATES="/usr/src/origin/openshiftansible/roles/openshift_examples/files/examples/v1.1/quickstart-templates"
 
 cd /usr/src/origin/_output/local/bin/linux/amd64
 
