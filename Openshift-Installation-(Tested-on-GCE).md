@@ -79,17 +79,17 @@ echo     '{"kind":"ServiceAccount","apiVersion":"v1","metadata":{"name":"router"
 
 
 ### Enable registry
-`./oadm registry --config=/openshift.local.config/master/admin.kubeconfig \
-    --credentials=/openshift.local.config/master/openshift-registry.kubeconfig `
+`./oadm registry --config=/openshift.local.config/master/admin.kubeconfig 
+  > --credentials=/openshift.local.config/master/openshift-registry.kubeconfig `
 
 ### Configure image streams
 
 ```sh
 cd /usr/src
 git clone https://github.com/openshift/openshift-ansible
-IMAGESTREAMDIR="/usr/src/origin/_output/local/bin/linux/amd64/openshiftansible/roles/openshift_examples/files/examples/v1.1/image-streams"; \
-DBTEMPLATES="/usr/src/origin/_output/local/bin/linux/amd64/openshiftansible/roles/openshift_examples/files/examples/v1.1/db-templates"; \
-QSTEMPLATES="/usr/src/origin/_output/local/bin/linux/amd64/openshiftansible/roles/openshift_examples/files/examples/v1.1/quickstart-templates"
+IMAGESTREAMDIR="/usr/src/origin/openshiftansible/roles/openshift_examples/files/examples/v1.1/image-streams"; \
+DBTEMPLATES="/usr/src/origin/openshiftansible/roles/openshift_examples/files/examples/v1.1/db-templates"; \
+QSTEMPLATES="/usr/src/origin/openshiftansible/roles/openshift_examples/files/examples/v1.1/quickstart-templates"
 
 ./oc create -f $IMAGESTREAMDIR/image-streams-rhel7.json -n openshift --config=/openshift.local.config/master/admin.kubeconfig
 
