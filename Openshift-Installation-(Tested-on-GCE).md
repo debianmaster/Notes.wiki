@@ -6,9 +6,9 @@
 
 ```sh
 cd /usr/src/
-yum install git
+yum install -y git
 git clone https://github.com/openshift/origin.git
-yum install go
+yum install -y go
 cd origin/
 make clean build
 cd _output/local/bin/linux/amd64
