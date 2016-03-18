@@ -1,5 +1,6 @@
 
 ## Inside meteor project
+### method 1  from source
 `meteor build --architecture=os.linux.x86_64 ./`  
 `meteor bundle out.tar.gz`  
 `mv out.tar.gz temp/out.tar.gz`  
@@ -12,6 +13,27 @@ docker run -d \
     -v `pwd`/temp/out.tar.gz:/bundle \
     -p 8088:80 \
     meteorhacks/meteord:base
+```
+
+### method 2 from binaries/already built code
+> My current directory looks like this
+```sh
+jjonagam-osx:shop-admin cjonagam$ pwd
+/Users/jjonagam/Documents/shop-admin
+
+jjonagam-osx:shop-admin cjonagam$ ls -lrt
+total 17200
+-r--r--r--  1 cjonagam  staff      543 Dec 14 00:48 README
+-rw-r--r--  1 cjonagam  staff  8800126 Mar 18 17:11 bundle.tar.gz
+drwxr-xr-x  9 cjonagam  staff      306 Mar 18 17:17 bundle
+
+
+jjonagam-osx:shop-admin cjonagam$ ls bundle
+Dockerfile	main.js		programs	server		star.json
+
+tar -czvf bundle.tar.gz . 
+
+docker run     -e ROOT_URL=http://localhost:8080     -e MONGO_URL=mongodb://mydbhost/mydb     -v /Users/jjonagam/Documents/shop-admin:/bundle     -p 8080:80     meteorhacks/meteord:base
 ```
 
 ##publishing to playstore
