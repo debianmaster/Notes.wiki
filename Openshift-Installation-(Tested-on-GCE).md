@@ -46,6 +46,14 @@ routingConfig:
   subdomain: prod.i63.io
 ```
 
+###  Start master and node services on prod.i63.io
+```sh
+./openshift start --master-config=/openshift.local.config/master/master-config.yaml \
+--node-config=/openshift.local.config/node-prod-i63-io/node-config.yaml
+```
+
+### create router service account and create router
+
 `./oc edit scc privileged --config=/openshift.local.config/master/admin.kubeconfig`  
 ```yml
 users:
@@ -54,7 +62,7 @@ users:
 ```
 > Add "system:serviceaccount:default:router" as shown above
 
-### create router service account and create router
+
 ```sh
 echo     '{"kind":"ServiceAccount","apiVersion":"v1","metadata":{"name":"router"}}' \
 | ./oc create --config=/openshift.local.config/master/admin.kubeconfig -f -
@@ -68,11 +76,7 @@ echo     '{"kind":"ServiceAccount","apiVersion":"v1","metadata":{"name":"router"
 > In command above   "default"  is the project name, if you want router on a different project then replace router   , this is a hack as of now, there might be more clean method
 
 
-###  Start master and node services on prod.i63.io
-```sh
-./openshift start --master-config=/openshift.local.config/master/master-config.yaml \
---node-config=/openshift.local.config/node-prod-i63-io/node-config.yaml
-```
+
 
 ### Enable registry
 `./oadm registry --config=/openshift.local.config/master/admin.kubeconfig \
