@@ -48,7 +48,7 @@ routingConfig:
 
 ###  Start master and node services on prod.i63.io
 ```sh
-./openshift start --master-config=/openshift.local.config/master/master-config.yaml \
+./openshift start  --master-config=/openshift.local.config/master/master-config.yaml \
 --node-config=/openshift.local.config/node-prod-i63-io/node-config.yaml
 ```
 
@@ -69,7 +69,7 @@ echo     '{"kind":"ServiceAccount","apiVersion":"v1","metadata":{"name":"router"
 ```
 
 ```sh
-./oadm router --replicas=1 \
+./oadm router default --replicas=1 \
     --credentials='/openshift.local.config/master/openshift-router.kubeconfig' \
     --service-account=router --config=/openshift.local.config/master/admin.kubeconfig
 ```
