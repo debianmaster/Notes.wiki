@@ -114,9 +114,11 @@ systemctl restart docker
 
 
 ### Other Notes
+
+###### Deleting registry
 `./oc delete svc/docker-registry  --config=/openshift.local.config/master/admin.kubeconfig`
 
-### Adding disk in GCE
+###### Adding disk in GCE
 ```sh
 [root@prod-i63-io g9chakri]# lsblk
 NAME   MAJ:MIN RM SIZE RO TYPE MOUNTPOINT
