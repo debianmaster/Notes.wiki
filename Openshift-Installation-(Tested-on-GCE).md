@@ -115,3 +115,17 @@ systemctl restart docker
 
 ### Other Notes
 `./oc delete svc/docker-registry  --config=/openshift.local.config/master/admin.kubeconfig`
+
+### Adding disk in GCE
+```sh
+[root@prod-i63-io g9chakri]# lsblk
+NAME   MAJ:MIN RM SIZE RO TYPE MOUNTPOINT
+sda      8:0    0  10G  0 disk 
+└─sda1   8:1    0  10G  0 part /
+sdb      8:16   0  30G  0 disk /mnt/d1
+```
+
+```sh
+mkdir /mnt/d1
+/usr/share/google/safe_format_and_mount /dev/sdb /mnt/d1
+```
