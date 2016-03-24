@@ -79,7 +79,7 @@ echo     '{"kind":"ServiceAccount","apiVersion":"v1","metadata":{"name":"router"
 
 
 ### Enable registry
-`./oadm registry --config=/openshift.local.config/master/admin.kubeconfig 
+`./oadm registry --replicas=3 --config=/openshift.local.config/master/admin.kubeconfig  --config=/openshift.local.config/master/admin.kubeconfig `
 
 ### Configure image streams
 
