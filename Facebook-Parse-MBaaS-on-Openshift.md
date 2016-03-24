@@ -2,7 +2,7 @@
 
 
 
-
+### Setup  Parse-Server  (api) 
 ```sh
 oc new-app  \
 -e PARSE_SERVER_MASTER_KEY=myMasterKey,\
@@ -13,6 +13,7 @@ https://github.com/debianmaster/parse-server-example.git  \
 --strategy=docker --name='cloud-server'
 ```
 
+### Setup Parse Dashboard
 ```sh
 oc new-app  https://github.com/debianmaster/parse-dashboard.git \
 --strategy=docker --name='dash' \
@@ -27,6 +28,8 @@ SERVER_URL='http://cloud-server-t2t.prod.i63.io/parse',\
 PARSE_DASHBOARD_MASTER_KEY=myMasterKey,\
 PARSE_DASHBOARD_APP_ID=myAppId
 ```
+
+### Expose service and route in openshift
 
 ```sh
 oc expose dc/dash --port=8080
