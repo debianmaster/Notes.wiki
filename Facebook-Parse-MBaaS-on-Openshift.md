@@ -42,6 +42,7 @@ PARSE_DASHBOARD_APP_ID=myAppId
 ### Expose service and route in openshift
 
 ```sh
-oc expose dc/dash --port=8080
-oc expose svc/dash
+oc expose dc/dash --port=8080  #expose dashboard deployment config
+oc expose svc/dash #expose dashboard service as route
+oc expose svc/cloud-server  #expose parse server api service as a route
 ```
