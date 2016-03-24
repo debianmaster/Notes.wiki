@@ -1,4 +1,6 @@
-> Assuming you already have openshift setup.
+> Assuming you already have openshift setup.  
+> This tutorial assumes you have enabled privileged containers on openshift. Check this page to enable
+https://github.com/debianmaster/Notes/wiki/Enabling-privileged-containers-on-Openshift  
 
 ### Initial setup
 ```sh
