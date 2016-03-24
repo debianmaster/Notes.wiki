@@ -14,7 +14,7 @@ oc new-app -e MONGODB_USER=${MONGODB_USER},MONGODB_PASSWORD=${MONGODB_PASSWORD},
 MONGODB_DATABASE=${MONGODB_DATABASE},MONGODB_ADMIN_PASSWORD=${MONGODB_PASSWORD} \
 registry.access.redhat.com/rhscl/mongodb-26-rhel7 --name mongodb
 ```
-###### get mongodb cluster ip address and update MONGO_URL  environment variable
+###### Get mongodb cluster ip address and update MONGO_URL  environment variable
 ```sh
 jjonagam-osx:Parse-Dashboard cjonagam$ oc get svc
 NAME           CLUSTER_IP       EXTERNAL_IP   PORT(S)     SELECTOR                                         AGE
