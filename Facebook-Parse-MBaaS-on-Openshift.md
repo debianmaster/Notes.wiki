@@ -6,7 +6,10 @@ export OPENSHIFT_DOMAIN='t2t.prod.i63.io'
 export MONGODB_USER='mongouser'
 export MONGODB_PASSWORD='password'
 export MONGODB_DATABASE='sampledb'
-export MONGO_URL="mongodb://${MONGODB_USER}:${MONGODB_PASSWORD}@mongo_service_host/${MONGODB_DATABASE}"
+jjonagam-osx:Parse-Dashboard cjonagam$ oc get svc
+NAME           CLUSTER_IP       EXTERNAL_IP   PORT(S)     SELECTOR                                         AGE
+mongodb        172.30.231.228   <none>        27017/TCP   app=mongodb,deploymentconfig=mongodb             1m
+export MONGO_URL="mongodb://${MONGODB_USER}:${MONGODB_PASSWORD}@172.30.231.228/${MONGODB_DATABASE}"
 ```
 
 ### Setup mongodb
