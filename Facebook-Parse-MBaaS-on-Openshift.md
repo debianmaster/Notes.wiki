@@ -55,3 +55,7 @@ oc expose dc/dash --port=8080  #expose dashboard deployment config
 oc expose svc/dash #expose dashboard service as route
 oc expose svc/cloud-server  #expose parse server api service as a route
 ```
+
+### Testing 
+
+visit http://dash-t2t.prod.i63.io      with   credentials   admin/admin to see your apps 
