@@ -134,3 +134,11 @@ sdb      8:16   0  30G  0 disk /mnt/d1
 mkdir /mnt/d1
 /usr/share/google/safe_format_and_mount /dev/sdb /mnt/d1
 ```
+
+
+
+### Configure slave
+> copy /openshift.local.config    to slave
+> change node-i63io-master/node-config.yaml  
+> nodeIP: "192.168.0.7"
+> nodeName: i63io-slave1
