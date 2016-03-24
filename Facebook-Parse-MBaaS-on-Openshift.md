@@ -33,4 +33,5 @@ PARSE_DASHBOARD_APP_ID=myAppId
 
 ```sh
 oc expose dc/dash --port=8080
+oc expose svc/dash
 ```
