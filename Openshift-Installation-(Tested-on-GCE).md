@@ -142,3 +142,4 @@ mkdir /mnt/d1
 > change node-i63io-master/node-config.yaml  
 > nodeIP: "192.168.0.7"
 > nodeName: i63io-slave1
+> check node-i63io-master/node.kubeconfig  and make master resolvable
