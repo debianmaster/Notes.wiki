@@ -7,6 +7,13 @@ export MONGODB_USER='mongouser'
 export MONGODB_PASSWORD='password'
 export MONGODB_DATABASE='sampledb'
 ```
+
+### Setup mongodb
+```
+oc new-app -e MONGODB_USER=${MONGODB_USER},MONGODB_PASSWORD=${MONGODB_PASSWORD},\
+MONGODB_DATABASE=${MONGODB_DATABASE},MONGODB_ADMIN_PASSWORD=${MONGODB_PASSWORD} \
+registry.access.redhat.com/rhscl/mongodb-26-rhel7 --name mongodb
+```
 ###### get mongodb cluster ip address and update MONGO_URL  environment variable
 ```sh
 jjonagam-osx:Parse-Dashboard cjonagam$ oc get svc
@@ -16,13 +23,6 @@ mongodb        172.30.231.228   <none>        27017/TCP   app=mongodb,deployment
 
 ```sh
 export MONGO_URL="mongodb://${MONGODB_USER}:${MONGODB_PASSWORD}@172.30.231.228/${MONGODB_DATABASE}"
-```
-
-### Setup mongodb
-```
-oc new-app -e MONGODB_USER=${MONGODB_USER},MONGODB_PASSWORD=${MONGODB_PASSWORD},\
-MONGODB_DATABASE=${MONGODB_DATABASE},MONGODB_ADMIN_PASSWORD=${MONGODB_PASSWORD} \
-registry.access.redhat.com/rhscl/mongodb-26-rhel7 --name mongodb
 ```
 
 ### Setup  Parse-Server  (api) 
