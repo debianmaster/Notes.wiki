@@ -3,12 +3,16 @@
 ### Initial setup
 ```sh
 export OPENSHIFT_DOMAIN='t2t.prod.i63.io'
+export MONGODB_USER='mongouser'
+export MONGODB_PASSWORD='password'
+export MONGODB_DATABASE='sampledb'
+export MONGO_URL="mongodb://${MONGODB_USER}:${MONGODB_PASSWORD}@${MONGODB_SERVICE_HOST}/${MONGODB_DATABASE}"
 ```
 
 ### Setup mongodb
 ```
-oc new-app -e MONGODB_USER=mongouser,MONGODB_PASSWORD=password,\
-MONGODB_DATABASE=userdb,MONGODB_ADMIN_PASSWORD=password \
+oc new-app -e MONGODB_USER=${MONGODB_USER},MONGODB_PASSWORD=${MONGODB_PASSWORD},\
+MONGODB_DATABASE=${MONGODB_DATABASE},MONGODB_ADMIN_PASSWORD=${MONGODB_PASSWORD} \
 registry.access.redhat.com/rhscl/mongodb-26-rhel7 --name mongodb
 ```
 
