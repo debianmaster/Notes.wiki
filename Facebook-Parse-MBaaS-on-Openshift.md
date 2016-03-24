@@ -6,7 +6,7 @@ export OPENSHIFT_DOMAIN='t2t.prod.i63.io'
 export MONGODB_USER='mongouser'
 export MONGODB_PASSWORD='password'
 export MONGODB_DATABASE='sampledb'
-export MONGO_URL="mongodb://${MONGODB_USER}:${MONGODB_PASSWORD}@${MONGODB_SERVICE_HOST}/${MONGODB_DATABASE}"
+export MONGO_URL="mongodb://${MONGODB_USER}:${MONGODB_PASSWORD}@mongo_service_host/${MONGODB_DATABASE}"
 ```
 
 ### Setup mongodb
@@ -20,7 +20,7 @@ registry.access.redhat.com/rhscl/mongodb-26-rhel7 --name mongodb
 ```sh
 oc new-app  \
 -e PARSE_SERVER_MASTER_KEY=myMasterKey,\
-DATABASE_URI=mongodb://i63.in/cloud,PORT=8080,\
+DATABASE_URI="${MONGO_URL}",PORT=8080,\
 PARSE_SERVER_URL="http://cloud-server-${OPENSHIFT_DOMAIN}/parse",\
 APP_ID=myAppId,MASTER_KEY=myMasterKey \
 https://github.com/debianmaster/parse-server-example.git  \
