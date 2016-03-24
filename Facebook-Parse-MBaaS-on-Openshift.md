@@ -15,14 +15,10 @@ MONGODB_DATABASE=${MONGODB_DATABASE},MONGODB_ADMIN_PASSWORD=${MONGODB_PASSWORD} 
 registry.access.redhat.com/rhscl/mongodb-26-rhel7 --name mongodb
 ```
 ###### Get mongodb cluster ip address and update MONGO_URL  environment variable
-```sh
-jjonagam-osx:Parse-Dashboard cjonagam$ oc get svc
-NAME           CLUSTER_IP       EXTERNAL_IP   PORT(S)     SELECTOR                                         AGE
-mongodb        172.30.231.228   <none>        27017/TCP   app=mongodb,deploymentconfig=mongodb             1m
-```
 
 ```sh
-export MONGO_URL="mongodb://${MONGODB_USER}:${MONGODB_PASSWORD}@172.30.231.228/${MONGODB_DATABASE}"
+export MONGODB_HOST=export MONGODB_HOST=`oc get svc | grep mongodb | awk '{print $2}'`
+export MONGO_URL="mongodb://${MONGODB_USER}:${MONGODB_PASSWORD}@${MONGODB_HOST}/${MONGODB_DATABASE}"
 ```
 
 ### Setup  Parse-Server  (api) 
