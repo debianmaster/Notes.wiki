@@ -4,7 +4,8 @@
 
 
 ```sh
-oc new-app  -e PARSE_SERVER_MASTER_KEY=myMasterKey,\
+oc new-app  \
+-e PARSE_SERVER_MASTER_KEY=myMasterKey,\
 DATABASE_URI=mongodb://i63.in/cloud,PORT=8080,\
 PARSE_SERVER_URL='http://cloud-server-t2t.prod.i63.io/parse',\
 APP_ID=myAppId,MASTER_KEY=myMasterKey \
@@ -18,7 +19,8 @@ oc new-app  https://github.com/debianmaster/parse-dashboard.git \
 -e PORT=8080,\
 APP_ID=myAppId,\
 MASTER_KEY=myMasterKey,\
-PARSE_DASHBOARD_ALLOW_INSECURE_HTTP=1,PARSE_DASHBOARD_USER_ID=admin \
+PARSE_DASHBOARD_ALLOW_INSECURE_HTTP=1,\
+PARSE_DASHBOARD_USER_ID=admin \
 PARSE_DASHBOARD_USER_PASSWORD=admin,\
 PARSE_DASHBOARD_SERVER_URL='http://cloud-server-t2t.prod.i63.io/parse',\
 SERVER_URL='http://cloud-server-t2t.prod.i63.io/parse',\
