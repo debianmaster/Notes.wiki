@@ -17,7 +17,7 @@ registry.access.redhat.com/rhscl/mongodb-26-rhel7 --name mongodb
 ###### Get mongodb cluster ip address and update MONGO_URL  environment variable
 
 ```sh
-export MONGODB_HOST=export MONGODB_HOST=`oc get svc | grep mongodb | awk '{print $2}'`
+export MONGODB_HOST=`oc get svc | grep mongodb | awk '{print $2}'`
 export MONGO_URL="mongodb://${MONGODB_USER}:${MONGODB_PASSWORD}@${MONGODB_HOST}/${MONGODB_DATABASE}"
 ```
 
