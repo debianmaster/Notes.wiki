@@ -27,3 +27,7 @@ SERVER_URL='http://cloud-server-t2t.prod.i63.io/parse',\
 PARSE_DASHBOARD_MASTER_KEY=myMasterKey,\
 PARSE_DASHBOARD_APP_ID=myAppId
 ```
+
+```sh
+oc expose dc/dash --port=8080
+```
