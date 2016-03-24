@@ -8,5 +8,5 @@ oc new-app  -e PARSE_SERVER_MASTER_KEY=myMasterKey,DATABASE_URI=mongodb://i63.in
 ```
 
 ```sh
-oc new-app  https://github.com/debianmaster/parse-dashboard.git --strategy=docker --name='dash' -e PORT=8080,APP_ID=myAppId,MASTER_KEY=myMasterKey,PARSE_DASHBOARD_ALLOW_INSECURE_HTTP=1,PARSE_DASHBOARD_USER_ID=admin PARSE_DASHBOARD_USER_PASSWORD=admin,PARSE_DASHBOARD_SERVER_URL='http://cloud-server-t2t.prod.i63.io/parse' SERVER_URL='http://cloud-server-t2t.prod.i63.io/parse',PARSE_DASHBOARD_MASTER_KEY=myMasterKey,PARSE_DASHBOARD_APP_ID=myAppId
+oc new-app  https://github.com/debianmaster/parse-dashboard.git --strategy=docker --name='dash' -e PORT=8080,APP_ID=myAppId,MASTER_KEY=myMasterKey,PARSE_DASHBOARD_ALLOW_INSECURE_HTTP=1,PARSE_DASHBOARD_USER_ID=admin PARSE_DASHBOARD_USER_PASSWORD=admin,PARSE_DASHBOARD_SERVER_URL='http://cloud-server-t2t.prod.i63.io/parse',SERVER_URL='http://cloud-server-t2t.prod.i63.io/parse',PARSE_DASHBOARD_MASTER_KEY=myMasterKey,PARSE_DASHBOARD_APP_ID=myAppId
 ```
