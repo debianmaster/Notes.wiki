@@ -60,8 +60,9 @@ routingConfig:
 users:
 - system:serviceaccount:openshift-infra:build-controller
 - system:serviceaccount:default:router
+- system:serviceaccount:default:registry
 ```
-> Add "system:serviceaccount:default:router" as shown above
+> Add "system:serviceaccount:default:router" and registry as shown above
 
 
 ```sh
