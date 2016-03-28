@@ -23,6 +23,7 @@ yum-config-manager --add-repo https://packages.docker.com/1.9/yum/repo/main/cent
 yum install -y docker-engine
 systemctl restart docker
 ```
+> Alertnate key server pgp.mit.edu  
 
 ### Prepare executables
 `chmod +x oadm`
