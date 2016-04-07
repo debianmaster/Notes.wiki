@@ -81,10 +81,8 @@ echo     '{"kind":"ServiceAccount","apiVersion":"v1","metadata":{"name":"router"
 
 
 ### Enable registry
-`./oadm registry --replicas=1 --config=/openshift.local.config/master/admin.kubeconfig  --config=/openshift.local.config/master/admin.kubeconfig `   
-
-
-`./oadm registry -n openshift --replicas=3 --config=/openshift.local.config/master/admin.kubeconfig  --config=/openshift.local.config/master/admin.kubeconfig`
+`./oadm registry --replicas=1 --credentials=/openshift.local.config/master/openshift-router.kubeconfig  --config=/openshift.local.config/master/admin.kubeconfig
+`
 
 > Restart openshift if needed at this point  
 
