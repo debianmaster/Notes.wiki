@@ -1,4 +1,4 @@
-> Assuming you have done following
+> Assuming you have done following  
 `npm install azure-cli -g`  
 `azure login`  
 
