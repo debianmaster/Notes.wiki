@@ -17,5 +17,7 @@
 
 https://azure.microsoft.com/en-us/documentation/articles/virtual-machines-linux-ssh-from-linux/
 
+> Azure by default does not allow icmp so you will not be able to ping host 
+ 
 
 
