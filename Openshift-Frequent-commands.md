@@ -9,3 +9,13 @@ sleep 1
 oc delete all --all
 done;
 ```
+
+> Create oc web shell for users
+```sh
+for i in {10..20} ; 
+do 
+oc new-app debianmaster/ose-client:v4 --name=user$i
+oc expose svc/user$i
+sleep 1
+done;
+```
