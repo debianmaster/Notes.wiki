@@ -11,6 +11,7 @@ gcloud compute --project "neon-griffin-127116" instance-templates create "origin
 --boot-disk-size "30" --boot-disk-type "pd-ssd" \
 --boot-disk-device-name "ose"
 
+export SSHKEY=`cat ~/.ssh/id_rsa.pub`
 
 gcloud compute --project "neon-griffin-127116" instance-templates create "origin2" \
 --machine-type "n1-standard-1" \
