@@ -21,6 +21,8 @@ instance-groups managed create "ose" \
 --base-instance-name "ose" \
 --template "origin" --size "2"
 
-
-
+ssh cjonagam@openshift.i63.io
+sudo su -
+htpasswd -c /etc/origin/htpasswd admin 
+htpasswd -c /etc/origin/htpasswd user01 
 ```
