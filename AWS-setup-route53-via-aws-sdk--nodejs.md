@@ -1,3 +1,11 @@
+```sh
+npm install aws-sdk --save
+export AWS_ACCESS_KEY_ID='ACCESSKEYID'
+export AWS_SECRET_ACCESS_KEY='SECRETACCESSKEY'
+
+
+touch create.js
+```
 ```js
 var AWS = require('aws-sdk');
 //AWS.config.region = 'us-west-2';
