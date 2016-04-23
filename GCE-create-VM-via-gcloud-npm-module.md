@@ -1,3 +1,6 @@
+> create a auth json file by following steps mentioned here https://github.com/GoogleCloudPlatform/gcloud-node    
+
+
 `export GCLOUD_PROJECT='yourprojectid'`   
 
 ```js
