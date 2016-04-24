@@ -4,7 +4,7 @@ https://github.com/debianmaster/Notes/wiki/Enabling-privileged-containers-on-Ope
 
 ### Initial setup
 ```sh
-export OPENSHIFT_DOMAIN='t2t.prod.i63.io'
+export OPENSHIFT_DOMAIN='t2t.prod.i63.io'  #t2t is project name prod.i63.io is the ose domain name
 export MONGODB_USER='mongouser'
 export MONGODB_PASSWORD='password'
 export MONGODB_DATABASE='sampledb'
@@ -45,7 +45,6 @@ PARSE_DASHBOARD_ALLOW_INSECURE_HTTP=1,\
 PARSE_DASHBOARD_USER_ID=admin,\
 PARSE_DASHBOARD_USER_PASSWORD=admin,\
 PARSE_DASHBOARD_SERVER_URL="http://cloud-server-${OPENSHIFT_DOMAIN}/parse",\
-SERVER_URL="http://cloud-server-${OPENSHIFT_DOMAIN}/parse",\
 PARSE_DASHBOARD_MASTER_KEY=myMasterKey,\
 PARSE_DASHBOARD_APP_ID=myAppId
 ```
