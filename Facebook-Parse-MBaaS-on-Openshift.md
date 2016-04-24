@@ -2,6 +2,9 @@
 > This tutorial assumes you have enabled privileged containers on openshift. Check this page to enable
 https://github.com/debianmaster/Notes/wiki/Enabling-privileged-containers-on-Openshift  
 
+
+![](https://raw.githubusercontent.com/debianmaster/Notes/master/FacebookMBaaS.png)
+
 ### Initial setup
 ```sh
 export OPENSHIFT_DOMAIN='t2t.prod.i63.io'  #t2t is project name prod.i63.io is the ose domain name
