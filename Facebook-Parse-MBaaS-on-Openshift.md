@@ -2,6 +2,7 @@
 > This tutorial assumes you have enabled privileged containers on openshift. Check this page to enable
 https://github.com/debianmaster/Notes/wiki/Enabling-privileged-containers-on-Openshift  
 
+![](https://raw.githubusercontent.com/debianmaster/Notes/master/FacebookMBaaS.png)
 
 
 ### Initial setup
@@ -64,4 +65,3 @@ oc expose svc/cloud-server  #expose parse server api service as a route
 visit http://dash-t2t.prod.i63.io      with   credentials   admin/admin to see your apps 
 
 
-![](https://raw.githubusercontent.com/debianmaster/Notes/master/FacebookMBaaS.png)
