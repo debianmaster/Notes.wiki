@@ -15,8 +15,10 @@ export MONGODB_DATABASE='sampledb'
 
 ### Setup mongodb
 ```
-oc new-app -e MONGODB_USER=${MONGODB_USER},MONGODB_PASSWORD=${MONGODB_PASSWORD},\
-MONGODB_DATABASE=${MONGODB_DATABASE},MONGODB_ADMIN_PASSWORD=${MONGODB_PASSWORD} \
+oc new-app -e MONGODB_USER=${MONGODB_USER},\
+MONGODB_PASSWORD=${MONGODB_PASSWORD},\
+MONGODB_DATABASE=${MONGODB_DATABASE},\
+MONGODB_ADMIN_PASSWORD=${MONGODB_PASSWORD} \
 registry.access.redhat.com/rhscl/mongodb-26-rhel7 --name mongodb
 ```
 ###### Get mongodb cluster ip address and update MONGO_URL  environment variable
@@ -30,9 +32,11 @@ export MONGO_URL="mongodb://${MONGODB_USER}:${MONGODB_PASSWORD}@${MONGODB_HOST}/
 ```sh
 oc new-app  \
 -e PARSE_SERVER_MASTER_KEY=myMasterKey,\
-DATABASE_URI="${MONGO_URL}",PORT=8080,\
+DATABASE_URI="${MONGO_URL}",\
+PORT=8080,\
 PARSE_SERVER_URL="http://cloud-server-${OPENSHIFT_DOMAIN}/parse",\
-APP_ID=myAppId,MASTER_KEY=myMasterKey \
+APP_ID=myAppId,\
+MASTER_KEY=myMasterKey \
 https://github.com/debianmaster/parse-server-example.git  \
 --strategy=docker --name='cloud-server'
 ```
