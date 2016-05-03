@@ -6,6 +6,11 @@ https://github.com/debianmaster/Notes/wiki/Enabling-privileged-containers-on-Ope
 
 
 ### Initial setup
+
+> To setup openshift on your laptop using a Vagrant image use https://www.openshift.org/vm/
+> Assuming you have openshift installed on https://10.2.2.2:8443   and with dns name 10.2.2.2.xip.io 
+
+
 ```sh
 export OPENSHIFT_DOMAIN='parse.apps.10.2.2.2.xip.io'  # where parse is project name and apps.10.2.2.2.xip.io is openshift domain 
 export MONGODB_USER='mongouser'
