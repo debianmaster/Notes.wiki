@@ -7,7 +7,7 @@ https://github.com/debianmaster/Notes/wiki/Enabling-privileged-containers-on-Ope
 
 ### Initial setup
 ```sh
-export OPENSHIFT_DOMAIN='t2t.prod.i63.io'  #t2t is project name prod.i63.io is the ose domain name
+export OPENSHIFT_DOMAIN='parse.apps.10.2.2.2.xip.io'  # where parse is project name and apps.10.2.2.2.xip.io is openshift domain 
 export MONGODB_USER='mongouser'
 export MONGODB_PASSWORD='password'
 export MONGODB_DATABASE='sampledb'
