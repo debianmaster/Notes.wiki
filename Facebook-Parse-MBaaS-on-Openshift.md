@@ -71,6 +71,6 @@ oc expose svc/cloud-server  #expose parse server api service as a route
 
 ### Testing 
 
-visit http://dash-t2t.prod.i63.io      with   credentials   admin/admin to see your apps 
+visit http://dash-parse.apps.10.2.2.2.xip.io/      with   credentials   admin/admin to see your apps 
 
 
