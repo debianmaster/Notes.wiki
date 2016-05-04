@@ -84,6 +84,10 @@ echo     '{"kind":"ServiceAccount","apiVersion":"v1","metadata":{"name":"router"
 `./oadm registry --replicas=1 --credentials=/openshift.local.config/master/openshift-router.kubeconfig  --config=/openshift.local.config/master/admin.kubeconfig
 `
 
+or 
+`./oadm registry --service-account=router --config=/openshift.local.config/master/admin.kubeconfig
+`
+
 > Restart openshift if needed at this point  
 
 ### Configure image streams
