@@ -15,7 +15,7 @@ var gce = gcloud.compute({projectId: projectId});
 var zone = gce.zone('us-central1-a');
 var name = 'ubuntu-http';
 
-zone.createVM(name, { os: 'ubuntu' }, function(err, vm, operation) {
+zone.createVM(name, { os: 'centos' }, function(err, vm, operation) {
   console.log(err,vm);
   operation.onComplete(function(err, metadata) {
     if (!err) {
