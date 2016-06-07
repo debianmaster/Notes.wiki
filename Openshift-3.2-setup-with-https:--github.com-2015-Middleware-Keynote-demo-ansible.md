@@ -12,24 +12,24 @@ git checkout openshift-ansible-3.0.47-6
 cd ../demo-ansible
 ```
 
-Edit ./playbooks/subscriptions_and_repos.yml
-Replace 
+#### Edit ./playbooks/subscriptions_and_repos.yml
+Replace   
 subscription-manager repos --enable=rhel-7-server-ose-3.1-rpms
-With 
+With   
 subscription-manager repos --enable=rhel-7-server-ose-3.2-rpms
 
-Edit ./playbooks/openshift_setup.yml
-Replace
+#### Edit ./playbooks/openshift_setup.yml
+Replace  
 name: Install docker 1.8.2
-With 
+With   
 name: Install docker 1.9.1
-
+  
 
 Edit ./playbooks/openshift_setup.yml
-Replace
-name: docker-1.8.2 
-With 
-name: docker-1.9.1
+Replace  
+name: docker-1.8.2   
+With   
+name: docker-1.9.1  
 
 
 ## setup cluster
