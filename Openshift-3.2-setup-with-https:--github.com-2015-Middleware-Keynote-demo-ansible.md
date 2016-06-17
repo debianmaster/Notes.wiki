@@ -25,7 +25,7 @@ With
 name: Install docker 1.9.1
   
 
-Edit ./playbooks/openshift_setup.yml
+#### Edit ./playbooks/openshift_setup.yml
 Replace  
 name: docker-1.8.2   
 With   
