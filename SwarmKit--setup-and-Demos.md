@@ -117,8 +117,8 @@ Swarmctl/swarm  is embedded inside docker client in 1.12
 
 
 
-Creating swarm cluster
-on master  (master.example.com)
+##### Creating swarm cluster   
+on master  (master.example.com)   
 -->   docker swarm init 
 
 on node
