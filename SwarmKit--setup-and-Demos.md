@@ -1,4 +1,4 @@
-> In this Notes i'am going to show how to setup swarmkit and deploy a simple image on swarmkit
+> In this Notes i'am going to show how to setup swarmkit and deploy a simple image on swarmkit  
 > Pre-req are vagrant and docker installed on your machine    
 
 ### Spin 1 manager and 2 worker node instances. (basically 3 centos images)
@@ -56,14 +56,29 @@ scp -r `pwd`/swarmkit/bin  vagrant@192.168.11.12:/tmp/bin
 ```sh
 cd master1
 vagrant ssh
+cd /tmp/bin
 ./swarmd -d /tmp/master1 --listen-control-api /tmp/master1/swarm.sock --listen-remote-api 192.168.11.10:4242  --hostname master1   ## Manager creation
 
 cd node11
 vagrant ssh
+cd /tmp/bin
 ./swarmd -d /tmp/node1 --listen-control-api /tmp/node1/swarm.sock --listen-remote-api 192.168.11.11:4242  --hostname node1  --join-addr 192.168.11.10:4242   #node
 
 
 cd node2
 vagrant ssh
+cd /tmp/bin
 ./swarmd -d /tmp/node2 --listen-control-api /tmp/node2/swarm.sock --listen-remote-api 192.168.11.12:4242  --hostname node2 --join-addr 192.168.11.10:4242   #node
+```
+
+### Login to master and deploy an image
+
+```sh
+cd master1
+vagrant ssh
+cd /tmp/bin
+export SWARM_SOCKET=/tmp/master1/swarm.sock
+./swarmctl service create --name welcome --image veermuchandi/welcome
+./swarmctl  task ls   ## see list of tasks
+./swarmctl  node ls   ## see list of hosts joined
 ```
