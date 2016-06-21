@@ -16,22 +16,15 @@ cd openshift-playground
 ### Install docker on each machine.  
 
 ```sh
+# On each server 
 ssh vagrant@192.168.11.10
-sudo su
-yum install docker
-systemctl restart docker
-
-
 ssh vagrant@192.168.11.11
+ssh vagrant@192.168.11.12   
 sudo su
-yum install docker
-systemctl restart docker
-
-
-ssh vagrant@192.168.11.12
-sudo su
-yum install docker
-systemctl restart docker
+yum erase -y docker-1.9.1-40.el7.centos.x86_64
+yum erase -y docker-common-1.9.1-40.el7.centos.x86_64
+yum erase -y docker-selinux-1.9.1-40.el7.centos.x86_64
+curl -sSL https://experimental.docker.com/ | sh
 ```
 
 ### Compile swarmkit sources  (say master1)
