@@ -75,3 +75,52 @@ export SWARM_SOCKET=/tmp/master1/swarm.sock
 ./swarmctl  task ls   ## see list of tasks
 ./swarmctl  node ls   ## see list of hosts joined
 ```
+
+### Other notes
+##### Comparision with kube:- 
+
+worker --  node   --- can be promoted to manager
+manager  -- master   -- raft algo    -- no centralized db
+task -- pod (may not be 100% true)
+service -- service
+
+
+##### Auth:--
+Mutual TLS -- rotated certs --  min 30 
+1st master will create certs 
+
+
+##### Features:-
+replicas
+rolling updates
+scheduling
+evac, pause, unpause
+secure auth 
+
+##### Missing:-  
+spec -- no file spec yet
+loadbalancing -- not clear yet   --- Built-in Virtual-IP based internal and ingress load-balancing using IPVS
+upgrades -- how to stop missng
+logs -- no way to see
+
+
+##### Architecture
+Swarmctl --> Swarmd -->  DockerEngine 
+Swarmctl/swarm  is embedded inside docker client in 1.12
+
+
+
+
+
+
+
+
+Creating swarm cluster
+on master  (master.example.com)
+-->   docker swarm init 
+
+on node
+-->   docker swarm join master.example.com:4777
+
+
+
