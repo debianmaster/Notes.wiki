@@ -1,6 +1,7 @@
 > In this Notes i'am going to show how to setup swarmkit and deploy a simple image on swarmkit
+> Pre-req are vagrant and docker installed on your machine    
 
-## Spin 1 manager and 2 worker node instances. (basically 3 centos images)
+### Spin 1 manager and 2 worker node instances. (basically 3 centos images)
 
 ```sh
 git clone https://github.com/debianmaster/openshift-playground.git
@@ -12,7 +13,7 @@ cd openshift-playground
 
 
 
-## Install docker on each machine.  
+### Install docker on each machine.  
 
 ```sh
 ssh vagrant@192.168.11.10
@@ -33,7 +34,7 @@ yum install docker
 systemctl restart docker
 ```
 
-## Compile swarmkit sources  (say master1)
+### Compile swarmkit sources  (say master1)
 ```sh
 git clone https://github.com/docker/swarmkit.git
 docker run -it -v `pwd`/swarmkit:/go/src/github.com/docker/swarmkit golang:1.6 /bin/bash
@@ -42,7 +43,7 @@ root@9678dhje7bbc:/go/src/github.com/docker/swarmkit# make binaries
 root@9678dhje7bbc:/go/src/github.com/docker/swarmkit# exit 
 ```
 
-## Copy the binaries to each server in temp location 
+### Copy the binaries to each server in temp location 
 
 ```sh
 scp -r `pwd`/swarmkit/bin  vagrant@192.168.11.10:/tmp/bin   
@@ -50,7 +51,7 @@ scp -r `pwd`/swarmkit/bin  vagrant@192.168.11.11:/tmp/bin
 scp -r `pwd`/swarmkit/bin  vagrant@192.168.11.12:/tmp/bin   
 ```
 
-## Create manger and worker nodes 
+### Create manger and worker nodes 
 
 ```sh
 cd master1
