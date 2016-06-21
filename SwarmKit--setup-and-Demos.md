@@ -79,11 +79,13 @@ export SWARM_SOCKET=/tmp/master1/swarm.sock
 ### Other notes
 ##### Comparision with kube:- 
 
+
 worker --  node   --- can be promoted to manager
 manager  -- master   -- raft algo    -- no centralized db
 task -- pod (may not be 100% true)
 service -- service
 
+Swarmkit ~   API server + Etcd + Deployment Controller (in k8s)
 
 ##### Auth:--
 Mutual TLS -- rotated certs --  min 30 
