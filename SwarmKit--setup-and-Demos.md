@@ -53,9 +53,16 @@ scp -r `pwd`/swarmkit/bin  vagrant@192.168.11.12:/tmp/bin
 ## Create manger and worker nodes 
 
 ```sh
+cd master1
+vagrant ssh
 ./swarmd -d /tmp/master1 --listen-control-api /tmp/master1/swarm.sock --listen-remote-api 192.168.11.10:4242  --hostname master1   ## Manager creation
 
+cd node11
+vagrant ssh
 ./swarmd -d /tmp/node1 --listen-control-api /tmp/node1/swarm.sock --listen-remote-api 192.168.11.11:4242  --hostname node1  --join-addr 192.168.11.10:4242   #node
 
+
+cd node2
+vagrant ssh
 ./swarmd -d /tmp/node2 --listen-control-api /tmp/node2/swarm.sock --listen-remote-api 192.168.11.12:4242  --hostname node2 --join-addr 192.168.11.10:4242   #node
 ```
