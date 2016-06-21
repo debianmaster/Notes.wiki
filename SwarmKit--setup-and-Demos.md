@@ -1,0 +1,61 @@
+> In this Notes i'am going to show how to setup swarmkit and deploy a simple image on swarmkit
+
+## Spin 1 manager and 2 worker node instances. (basically 3 centos images)
+
+```sh
+git clone https://github.com/debianmaster/openshift-playground.git
+cd openshift-playground
+./up.sh        # This command should spin up 3 vms
+./copykeys.sh  # This should copy your ssh keys to the running centos images
+```
+
+
+
+
+## Install docker on each machine.  
+
+```sh
+ssh vagrant@192.168.11.10
+sudo su
+yum install docker
+systemctl restart docker
+
+
+ssh vagrant@192.168.11.11
+sudo su
+yum install docker
+systemctl restart docker
+
+
+ssh vagrant@192.168.11.12
+sudo su
+yum install docker
+systemctl restart docker
+```
+
+## Compile swarmkit sources  (say master1)
+```sh
+git clone https://github.com/docker/swarmkit.git
+docker run -it -v `pwd`/swarmkit:/go/src/github.com/docker/swarmkit golang:1.6 /bin/bash
+root@9678dhje7bbc:/go# cd /go/src/github.com/docker/swarmkit/
+root@9678dhje7bbc:/go/src/github.com/docker/swarmkit# make binaries
+root@9678dhje7bbc:/go/src/github.com/docker/swarmkit# exit 
+```
+
+## Copy the binaries to each server in temp location 
+
+```sh
+scp -r `pwd`/swarmkit/bin  vagrant@192.168.11.10:/tmp/bin   
+scp -r `pwd`/swarmkit/bin  vagrant@192.168.11.11:/tmp/bin  
+scp -r `pwd`/swarmkit/bin  vagrant@192.168.11.12:/tmp/bin   
+```
+
+## Create manger and worker nodes 
+
+```sh
+./swarmd -d /tmp/master1 --listen-control-api /tmp/master1/swarm.sock --listen-remote-api 192.168.11.10:4242  --hostname master1   ## Manager creation
+
+./swarmd -d /tmp/node1 --listen-control-api /tmp/node1/swarm.sock --listen-remote-api 192.168.11.11:4242  --hostname node1  --join-addr 192.168.11.10:4242   #node
+
+./swarmd -d /tmp/node2 --listen-control-api /tmp/node2/swarm.sock --listen-remote-api 192.168.11.12:4242  --hostname node2 --join-addr 192.168.11.10:4242   #node
+```
