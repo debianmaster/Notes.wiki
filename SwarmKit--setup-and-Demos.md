@@ -27,7 +27,7 @@ yum erase -y docker-selinux-1.9.1-40.el7.centos.x86_64
 curl -sSL https://experimental.docker.com/ | sh
 ```
 
-### Compile swarmkit sources  (say master1)
+### Compile swarmkit sources (on your laptop)
 ```sh
 git clone https://github.com/docker/swarmkit.git
 docker run -it -v `pwd`/swarmkit:/go/src/github.com/docker/swarmkit golang:1.6 /bin/bash
