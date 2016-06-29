@@ -12,3 +12,6 @@
 ##### Read and follow displayed instructions (Not many)
      When asked for  "Would you like to register the system now (default: yes)? [y|n]"  
      please provide your redhat subscription details
+
+> For windows install rsync
+http://www.rsync.net/resources/binaries/cwRsync_5.4.1_x86_Free.zip  
