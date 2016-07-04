@@ -53,6 +53,12 @@ routingConfig:
 --node-config=/openshift.local.config/node-prod-i63-io/node-config.yaml
 ```
 
+### Just for node in container mode  (you can skip this)
+
+```sh
+docker run --privileged --pid=host --net=host  -vvar/run:/var/run:rw -v /sys:/sys -v /var/lib/docker:/var/lib/docker:rw -v /:/rootfs:ro  -v /var/lib/origin:/var/lib/origin  --rm openshift/origin:latest start node --config=/var/lib/origin/openshift.local.config/node-dir/node-config.yaml
+```
+
 ### create router service account and create router
 
 `./oc edit scc privileged --config=/openshift.local.config/master/admin.kubeconfig`  
