@@ -19,3 +19,12 @@ oc expose svc/user$i
 sleep 1
 done;
 ```
+
+> If you see privileges related errors
+
+`oadm policy add-scc-to-group anyuid system:authenticated`
+`oc edit scc privileged`
+`oc edit scc restricted` 
+
+
+
