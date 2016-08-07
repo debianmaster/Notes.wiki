@@ -1,3 +1,5 @@
+`yum install -y wget`
+
 `rm -rf /etc/yum.repos.d/*.repo`  
 
 `vi  /etc/yum.repos.d/ose.repo`  
