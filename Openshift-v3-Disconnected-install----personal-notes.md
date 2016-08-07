@@ -66,6 +66,8 @@ gpgcheck=0
 
 `systemctl restart atomic-openshift-master`  
 
+`oadm registry --config=/etc/origin/master/admin.kubeconfig     --credentials=/etc/origin/master/openshift-registry.kubeconfig -n default`
+
 ```sh
 docker tag registry.access.redhat.com/openshift3/ose-haproxy-router:v3.1.0.4 openshift3/ose-haproxy-router:v3.2.0.46 
 docker tag registry.access.redhat.com/openshift3/ose-sti-builder:v3.1.0.4 openshift3/ose-sti-builder:v3.2.0.46
@@ -86,7 +88,7 @@ docker tag registry.access.redhat.com/openshift3/ose-pod:v3.1.0.4 registry.acces
 
 `oc delete svc,dc,rc docker-registry -n default`    
 
-`oadm registry --config=/etc/origin/master/admin.kubeconfig     --credentials=/etc/origin/master/openshift-registry.kubeconfig`
+
   
 
 ```sh
