@@ -59,8 +59,10 @@ gpgcheck=0
 `rm -rf ose3-images.tar`   
 
 
-AllowAllPasswordIdentityProvider
+`vi /etc/origin/master/master-config.yaml`   
+> Replace DenyAllPasswordIdentityProvider with  AllowAllPasswordIdentityProvider
 
+`systemctl restart atomic-openshift-master`  
 
 ```sh
 docker tag registry.access.redhat.com/openshift3/ose-haproxy-router:v3.1.0.4 openshift3/ose-haproxy-router:v3.2.0.46 
