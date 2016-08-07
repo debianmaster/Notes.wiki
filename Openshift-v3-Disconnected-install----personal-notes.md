@@ -68,6 +68,9 @@ gpgcheck=0
 
 `oadm registry --config=/etc/origin/master/admin.kubeconfig     --credentials=/etc/origin/master/openshift-registry.kubeconfig -n default` 
 
+`oadm router -n default`   ## dont use certs for router
+
+
 `oadm policy add-cluster-role-to-user  admin admin`  
 
 ```sh
@@ -87,7 +90,7 @@ docker tag registry.access.redhat.com/openshift3/ose-deployer:v3.1.0.4 registry.
 docker tag registry.access.redhat.com/openshift3/ose-docker-registry:v3.1.0.4 registry.access.redhat.com/openshift3/ose-docker-registry:v3.1.0.4
 docker tag registry.access.redhat.com/openshift3/ose-pod:v3.1.0.4 registry.access.redhat.com/openshift3/ose-pod:v3.1.0.4 
 ```
-
+> If you want to delete registry 
 `oc delete svc,dc,rc docker-registry -n default`    
 
 
@@ -110,7 +113,17 @@ docker tag registry.access.redhat.com/jboss-eap-6/eap64-openshift $REGISTRY:5000
 ```
 
 
-
+```yml
+apiVersion: v1
+kind: ImageStream
+metadata:
+  labels:
+    app: python-27-rhel7 
+  name: python-27-rhel7
+  namespace: openshift
+status:
+  dockerImageRepository: 172.30.144.105:5000/openshift/python-27-rhel7
+```
 
 
 
