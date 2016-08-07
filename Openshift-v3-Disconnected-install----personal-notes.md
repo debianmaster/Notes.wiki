@@ -66,7 +66,9 @@ gpgcheck=0
 
 `systemctl restart atomic-openshift-master`  
 
-`oadm registry --config=/etc/origin/master/admin.kubeconfig     --credentials=/etc/origin/master/openshift-registry.kubeconfig -n default`
+`oadm registry --config=/etc/origin/master/admin.kubeconfig     --credentials=/etc/origin/master/openshift-registry.kubeconfig -n default` 
+
+`oadm policy add-cluster-role-to-user  admin admin`  
 
 ```sh
 docker tag registry.access.redhat.com/openshift3/ose-haproxy-router:v3.1.0.4 openshift3/ose-haproxy-router:v3.2.0.46 
