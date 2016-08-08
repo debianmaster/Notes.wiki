@@ -118,6 +118,52 @@ apiVersion: v1
 kind: ImageStream
 metadata:
   labels:
+    app: nodejs-app
+  name: nodejs-app
+  namespace: dev 
+status:
+  dockerImageRepository: 172.30.27.88:5000/dev/nodejs-app:latest
+```
+
+> server.js
+```javascript
+var http = require('http');
+
+// Configure our HTTP server to respond with Hello World to all requests.
+var server = http.createServer(function (request, response) {
+  response.writeHead(200, {"Content-Type": "text/plain"});
+  response.end("Hello World\n");
+});
+
+// Listen on port 8000, IP defaults to 127.0.0.1
+server.listen(8080);
+
+// Put a friendly message on the terminal
+console.log("Server running at http://127.0.0.1:8000/");
+```
+
+```sh
+FROM 172.30.162.228:5000/openshift/nodejs-010-rhel7
+ADD server.js .
+CMD ["node","server.js"]
+```
+```sh
+docker build -t nodejs-app .
+docker  tag -f nodejs-app 172.30.27.88:5000/dev/nodejs-app:latest
+oc create -f nodejs-app.yml
+docker push 172.30.27.88:5000/dev/nodejs-app:latest  # 2 times ???
+oc new-app dev/nodejs-app
+```sh
+
+
+
+
+
+```yml
+apiVersion: v1
+kind: ImageStream
+metadata:
+  labels:
     app: python-27-rhel7 
   name: python-27-rhel7
   namespace: openshift
