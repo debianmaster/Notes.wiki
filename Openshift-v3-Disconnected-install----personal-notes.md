@@ -147,6 +147,8 @@ FROM 172.30.162.228:5000/openshift/nodejs-010-rhel7
 ADD server.js .
 CMD ["node","server.js"]
 ```
+
+
 ```sh
 docker build -t nodejs-app .
 docker  tag -f nodejs-app 172.30.27.88:5000/dev/nodejs-app:latest
