@@ -171,4 +171,7 @@ status:
 ```
 
 
+> Other notes
+>  This example gives the builder service account in the "myproject" namespace permission to build and push to the "openshift" namespace
 
+`oc policy add-role-to-user system:image-builder system:serviceaccount:myproject:builder -n openshift`  
