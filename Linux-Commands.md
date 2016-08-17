@@ -15,3 +15,8 @@ for i in $(find . -name '*.json');do  python -c 'import sys,json,yaml;print(yaml
 ```sh
 docker images | grep 3.1.0.4 | awk '{print $1" "$2}' | awk '{print "docker tag -f "$1":"$2" "$1":3.2.0.46"}' | xargs -0 bash -c
 ```
+
+### To remove an attribute cpassword  from json file
+```sh
+cat ShopUser.json | jq 'del(.cpassword)'
+```
