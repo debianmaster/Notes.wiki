@@ -33,5 +33,5 @@ spec:
 ```
 
 ```sh
-oc create of myDaemonset.yaml  #with system:admin user
+oc create -f myDaemonset.yaml  #with system:admin user
 ```
