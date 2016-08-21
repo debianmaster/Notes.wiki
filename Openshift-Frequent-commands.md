@@ -99,3 +99,4 @@ chown 1001:0 application.properties ## not sure if this necessary
 oc create configmap specialconfig2 --from-file=/Users/jjonagam/springboot-sample-app/application.properties
 ```
 
+> Also oc edit scc privileged     fsGroup : RunAsAny
