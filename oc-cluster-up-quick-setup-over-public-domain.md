@@ -1,6 +1,6 @@
 #!/bin/bash
 yum update -y
-subscription-manager register --username=cjonagam --password=Earth@1010 --force
+subscription-manager register --username=user --password=password--force
 
 subscription-manager attach --pool=$(subscription-manager list --available --matches "Red Hat OpenShift Container Platform" --pool-only)
 
