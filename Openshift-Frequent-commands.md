@@ -100,3 +100,9 @@ oc create configmap specialconfig2 --from-file=/Users/jjonagam/springboot-sample
 ```
 
 > Also oc edit scc privileged     fsGroup : RunAsAny
+
+
+## OCP local
+```sh
+oc cluster up --public-hostname='ocp.ck.osecloud.com' --metrics=true --image=registry.access.redhat.com/openshift3/ose --version=latest --routing-suffix='ocp.ck.osecloud.com'
+```
