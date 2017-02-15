@@ -1,3 +1,4 @@
+```sh
 yum install -y docker
 
 sudo sed -i '/# INSECURE_REGISTRY/s/# INSECURE_REGISTRY/INSECURE_REGISTRY/' /etc/sysconfig/docker; sed -i s/--insecure-registry/--insecure-registry\ 172\.30\.0\.0\\/16/ /etc/sysconfig/docker
