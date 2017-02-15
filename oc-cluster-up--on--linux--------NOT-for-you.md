@@ -1,0 +1,15 @@
+yum install -y docker
+
+sudo sed -i '/# INSECURE_REGISTRY/s/# INSECURE_REGISTRY/INSECURE_REGISTRY/' /etc/sysconfig/docker; sed -i s/--insecure-registry/--insecure-registry\ 172\.30\.0\.0\\/16/ /etc/sysconfig/docker
+
+systemctl restart docker
+
+/usr/local/bin/oc cluster up --public-hostname='cluster1.ck.osecloud.com' --routing-suffix='cluster1.ck.osecloud.com'
+
+
+/usr/local/bin/oc cluster up --public-hostname='cluster2.ck.osecloud.com' --routing-suffix='cluster2.ck.osecloud.com'
+
+oc login -u system:admin
+
+oc adm policy add-cluster-role-to-user cluster-admin admin
+```
