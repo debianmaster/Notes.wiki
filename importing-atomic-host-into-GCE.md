@@ -6,6 +6,7 @@ curl <URL of Atomic Host> -o rhel-atomic-host-cloud.qcow2.xz
 
 
 xz --decompress rhel-atomic-host-cloud.qcow2.xz
+brew install qemu
 qemu-img convert -S 4096 -f qcow2 -O raw rhel-atomic-host-cloud.qcow2 disk.raw
 tar -Szcf rhel-atomic-host-image.tar.gz disk.raw
 
