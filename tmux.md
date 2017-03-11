@@ -1,12 +1,12 @@
-> Split vertically
+> Split vertically  
 (ctrl + j) + % 
 
-> Split Horizontally 
+> Split Horizontally   
 (ctrl + j) + % 
 
-> Synchronized panes on
+> Synchronized panes on  
 (ctrl + j) + :setw synchronized-panes
 
-> Synchronized panes off
+> Synchronized panes off  
 (ctrl + j) + :setw synchronized-panes off
 
