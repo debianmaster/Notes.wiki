@@ -10,7 +10,6 @@
 > Synchronized panes off  
 (ctrl + j) + :setw synchronized-panes off
 
-> switch to left pane
-
+> switch to left pane   
 (ctrl + j) + leftarrow
 
